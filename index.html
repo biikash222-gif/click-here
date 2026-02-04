@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will you be my Valentine?</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+  }
+
+  body {
+    margin: 0;
+    height: 100vh;
+    background: #f8c8dc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .card {
+    background: white;
+    width: 360px;
+    padding: 40px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  }
+
+  .emoji {
+    font-size: 50px;
+    margin-bottom: 15px;
+  }
+
+  h1 {
+    font-size: 20px;
+    margin-bottom: 30px;
+  }
+
+  .btn-area {
+    position: relative;
+    height: 190px;
+  }
+
+  button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+    position: absolute;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+  }
+
+  #yes {
+    background: #ff4d6d;
+    color: white;
+    left: 50%;
+    transform: translateX(-50%) scale(1);
+    bottom: 10px;
+    box-shadow: 0 0 10px rgba(255,77,109,0.6);
+  }
+
+  #no {
+    background: #eee;
+    color: #333;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  /* Shake animation */
+  @keyframes shake {
+    0% { transform: translate(-50%, 0); }
+    25% { transform: translate(-48%, -2px); }
+    50% { transform: translate(-52%, 2px); }
+    75% { transform: translate(-48%, -2px); }
+    100% { transform: translate(-50%, 0); }
+  }
+
+  .shake {
+    animation: shake 0.3s;
+  }
+
+  .hint {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #555;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="emoji">🐱💗</div>
+  <h1>Hello, will you be my Valentine?</h1>
+
+  <div class="btn-area" id="area">
+    <button id="yes">Yes 💖</button>
+    <button id="no">No (please don’t press me 🥺)</button>
+  </div>
+
+  <p class="hint">Go on… try pressing “No” 😈</p>
+</div>
+
+<script>
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+  const area = document.getElementById("area");
+
+  let yesScale = 1;
+
+  function moveNoButton() {
+    // Vibrate on mobile
+    if (navigator.vibrate) {
+      navigator.vibrate([30, 20, 30]);
+    }
+
+    // Shake effect
+    noBtn.classList.add("shake");
+    setTimeout(() => noBtn.classList.remove("shake"), 300);
+
+    const directions = [
+      { x: 0, y: -70 },
+      { x: 0, y: 70 },
+      { x: -120, y: 0 },
+      { x: 120, y: 0 }
+    ];
+
+    const dir = directions[Math.floor(Math.random() * directions.length)];
+
+    let newX = noBtn.offsetLeft + dir.x;
+    let newY = noBtn.offsetTop + dir.y;
+
+    newX = Math.max(0, Math.min(newX, area.offsetWidth - noBtn.offsetWidth));
+    newY = Math.max(0, Math.min(newY, area.offsetHeight - noBtn.offsetHeight));
+
+    noBtn.style.left = newX + "px";
+    noBtn.style.top = newY + "px";
+
+    // YES button grows & glows
+    yesScale += 0.07;
+    yesBtn.style.transform = 'translateX(-50%) scale(${yesScale})';
+    yesBtn.style.boxShadow = '0 0 ${20 * yesScale}px rgba(255,77,109,0.9)';
+  }
+
+  noBtn.addEventListener("mouseenter", moveNoButton);
+  noBtn.addEventListener("touchstart", moveNoButton);
+  noBtn.addEventListener("click", moveNoButton);
+
+  yesBtn.addEventListener("click", () => {
+    document.body.innerHTML = `
+      <div style="
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background:#f8c8dc;
+        font-size:30px;
+        text-align:center;
+      ">
+        💖 CONGRATULATIONS 💖<br>
+        You are officially my Valentine 😍
+      </div>
+    `;
+  });
+</script>
+
+</body>
+</html>
